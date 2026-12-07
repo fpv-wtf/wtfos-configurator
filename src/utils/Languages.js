@@ -13,7 +13,6 @@ const initializeLanguages = () => {
     "common",
     "cookie",
     "disclaimer",
-    "donate",
     "error",
     "healthcheck",
     "home",

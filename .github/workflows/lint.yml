@@ -9,8 +9,12 @@ on:
 jobs:
   test:
     name: Lint
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v3
+      - uses: actions/setup-node@v3
+        with:
+          node-version: 16.15
+          cache: 'yarn'
       - run: yarn install --immutable --immutable-cache --check-cache
       - run: yarn lint

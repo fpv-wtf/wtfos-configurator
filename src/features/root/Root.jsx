@@ -21,7 +21,6 @@ import ReactGA from "react-ga4";
 
 import Claimed from "../overlays/Claimed";
 import Disclaimer from "../disclaimer/Disclaimer";
-import Donate from "../donate/Donate";
 import Header from "../navigation/Header";
 import Log from "../log/Log";
 import Webusb from "../disclaimer/Webusb";
@@ -58,8 +57,6 @@ import {
 
 import { selectDisclaimersStatus } from "../settings/settingsSlice";
 
-import { selectDonationState } from "../donate/donateSlice";
-
 const exploit = new Exploit();
 const rebootTimeMinSeconds = 7;
 const rebootTimeMaxSeconds = 60;
@@ -87,8 +84,6 @@ export default function Root() {
   const attempted = useSelector(selectAttempted);
   const hasAdb = useSelector(selectHasAdb);
   const rooting = useSelector(selectRooting);
-
-  const donationState = useSelector(selectDonationState);
 
   const disclaimersStatus = useSelector(selectDisclaimersStatus);
 
@@ -518,9 +513,6 @@ export default function Root() {
               />
             </>}
 
-          {!donationState &&
-            <Donate />}
-
           {hasAdb &&
             <Alert severity="success">
               <Typography>
@@ -529,7 +521,7 @@ export default function Root() {
             </Alert>}
 
           <Button
-            disabled={rooting || !window.navigator.serial || !donationState}
+            disabled={rooting || !window.navigator.serial}
             onClick={handleClick}
             variant="contained"
           >

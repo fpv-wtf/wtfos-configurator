@@ -7,7 +7,6 @@ import Typography from "@mui/material/Typography";
 
 import Header from "../navigation/Header";
 import Team from "./Team";
-import Support from "./Support";
 
 export default function About() {
   const { t } = useTranslation("about");
@@ -23,20 +22,6 @@ export default function About() {
         marginBottom={2}
         marginTop={2}
       >
-        <Typography
-          component="div"
-          variant="h5"
-        >
-          {t("support")}
-        </Typography>
-
-        <Stack
-          marginBottom={2}
-          marginTop={2}
-        >
-          <Support />
-        </Stack>
-
         <Typography
           component="div"
           variant="h5"

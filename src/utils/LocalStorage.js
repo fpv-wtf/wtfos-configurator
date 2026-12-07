@@ -44,16 +44,6 @@ function loadTraceId() {
   return traceId;
 }
 
-function loadDonationState() {
-  const reminderDate = localStorage.getItem("donationState");
-  if(reminderDate) {
-    const now = new Date().getTime();
-    return now < parseInt(reminderDate);
-  }
-
-  return false;
-}
-
 function loadDisclaimersState() {
   const disclaimersState = localStorage.getItem("disclaimersState");
   if (!disclaimersState) {
@@ -65,7 +55,6 @@ function loadDisclaimersState() {
 }
 
 export {
-  loadDonationState,
   loadLanguage,
   loadTraceId,
   loadDisclaimersState,
