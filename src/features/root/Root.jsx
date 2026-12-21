@@ -44,7 +44,10 @@ import {
   success,
   selectAttempted,
   selectRooting,
+  selectSuccess,
 } from "./rootSlice";
+
+import SuccessContinue from "../setup/SuccessContinue";
 
 import {
   appendToLog,
@@ -84,6 +87,7 @@ export default function Root() {
   const attempted = useSelector(selectAttempted);
   const hasAdb = useSelector(selectHasAdb);
   const rooting = useSelector(selectRooting);
+  const rootSuccess = useSelector(selectSuccess);
 
   const disclaimersStatus = useSelector(selectDisclaimersStatus);
 
@@ -529,6 +533,9 @@ export default function Root() {
           </Button>
 
           <Log />
+
+          {rootSuccess &&
+            <SuccessContinue message={t("rootSuccess")} />}
         </>
       </Stack>
 
