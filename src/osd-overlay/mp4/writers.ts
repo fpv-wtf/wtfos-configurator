@@ -357,8 +357,9 @@ export class TkhdBoxWriter extends FullBoxWriter<TkhdBox> {
       await this.stream.writeNextUint32(matrix);
     }
 
-    await this.stream.writeNextUint32(box.width);
-    await this.stream.writeNextUint32(box.height);
+    // Track dimensions are 16.16 fixed-point values.
+    await this.stream.writeNextUint32(box.width << 16);
+    await this.stream.writeNextUint32(box.height << 16);
   }
 }
 
