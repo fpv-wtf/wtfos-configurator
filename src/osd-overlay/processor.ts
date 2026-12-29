@@ -186,7 +186,7 @@ export class Processor {
 
       this.progressUpdateIntervalHandle = self.setInterval(this.sendProgressUpdate, PROGRESS_UPDATE_INTERVAL);
 
-      this.processSamples();
+      this.processSamples().catch(reject);
     });
   }
 
@@ -303,7 +303,7 @@ export class Processor {
 
       // Write encoded frames to output.
       for (const frame of this.encodedFrames) {
-        this.outMp4!.writeSample(frame.data, frame.sync);
+        await this.outMp4!.writeSample(frame.data, frame.sync);
       }
 
       lastSampleIndex += sampleChunks.length;
